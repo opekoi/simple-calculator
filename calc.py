@@ -7,6 +7,8 @@ from kivy.core.audio import SoundLoader
 import os
 
 class calc(App):
+    click=SoundLoader.load(os.path.join(os.path.dirname(__file__), "assets", "click.mp3"))
+    click.volume = 0.1
     icon = os.path.join(os.path.dirname(__file__), "assets", "icon.png")
     def build(self):
         self.operation = ""
@@ -19,7 +21,7 @@ class calc(App):
         
         self.toplabel = Label(
             text=self.number,
-            font_size=100,
+            font_size=90,
             halign="right",
             valign="middle"
          )
@@ -36,7 +38,7 @@ class calc(App):
             font_size=100,
             background_normal="",
             background_color=(109/225, 71/225, 0, 0.8))
-            
+
         self.multiplybutton = Button(
             text="*",
             font_size=100,
@@ -225,54 +227,67 @@ class calc(App):
     def button1pressed(self, instance):
         self.number += "1"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button2pressed(self, instance):
         self.number += "2"
         self.toplabel.text = self.number
-                
+        self.click.play()
+        
     def button3pressed(self, instance):
         self.number += "3"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button4pressed(self, instance):
         self.number += "4"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button5pressed(self, instance):
         self.number += "5"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button6pressed(self, instance):
         self.number += "6"
         self.toplabel.text = self.number
-                
+        self.click.play()
+        
     def button7pressed(self, instance):
         self.number += "7"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button8pressed(self, instance):
         self.number += "8"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button9pressed(self, instance):
         self.number += "9"
         self.toplabel.text = self.number
+        self.click.play()
         
     def button0pressed(self, instance):
         self.number += "0"
         self.toplabel.text = self.number
+        self.click.play()
         
     def addbuttonpressed(self, instance):
         self.number += "+"
         self.toplabel.text = self.number
+        self.click.play()
         
     def minusbuttonpressed(self, instance):
         self.number += "-"
         self.toplabel.text = self.number
+        self.click.play()
         
     def deletebuttonpressed(self,instance):
         self.number = self.number[:-1]
         self.toplabel.text = self.number
+        self.click.play()
         
     def clearbuttonpressed(self,instance):
         self.number = ""
@@ -280,25 +295,29 @@ class calc(App):
         self.toplabel.text = self.number
         self.placeholderbutton1.text=""
         self.placeholderbutton2.text=""
+        self.click.play()
         
     def equalbuttonpressed(self, instance):
         self.equal = self.calculate(self.number)
         self.number = str(self.equal)
         self.toplabel.text = str(self.number)
         print(self.equal, self.number)
+        self.click.play()
         
     def multiplybuttonpressed(self, instance):
         self.number += "*"
         self.toplabel.text = self.number
+        self.click.play()
         
     def dividebuttonpressed(self, instance):
         self.number += "/"
         self.toplabel.text = self.number
+        self.click.play()
     
     def pointbuttonpressed(self, expression):
         self.number += "."
         self.toplabel.text = self.number
-        
+        self.click.play()
     def calculate(self, expression):
         try:
             result = eval(expression)
